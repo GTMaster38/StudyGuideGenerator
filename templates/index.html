@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h1 class="h3 mb-3">Poddy</h1>
+                    <p class="text-muted">Transform podcasts into study guides</p>
+                </div>
+
+                <form method="POST" action="/generate">
+                    <!-- YouTube URL Input -->
+                    <div class="mb-4">
+                        <label for="youtube_url" class="form-label">
+                            YouTube URL
+                        </label>
+                        <input 
+                            type="url" 
+                            class="form-control" 
+                            id="youtube_url" 
+                            name="youtube_url" 
+                            placeholder="https://www.youtube.com/watch?v=VIDEO_ID"
+                        />
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="text-center mb-4">
+                        <span class="text-muted">or</span>
+                    </div>
+
+                    <!-- Manual Transcript Input -->
+                    <div class="mb-4">
+                        <label for="transcript" class="form-label">
+                            Transcript
+                        </label>
+                        <textarea 
+                            class="form-control" 
+                            id="transcript" 
+                            name="transcript" 
+                            rows="8" 
+                            placeholder="Paste your podcast transcript here..."
+                        ></textarea>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            Generate Study Guide
+                        </button>
+                    </div>
+                </form>
+
+                <script>
+                    // Clear one field when the other is used
+                    document.getElementById('youtube_url').addEventListener('input', function() {
+                        if (this.value.trim()) {
+                            document.getElementById('transcript').value = '';
+                        }
+                    });
+                    
+                    document.getElementById('transcript').addEventListener('input', function() {
+                        if (this.value.trim()) {
+                            document.getElementById('youtube_url').value = '';
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
